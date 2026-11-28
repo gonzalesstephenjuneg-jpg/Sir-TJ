@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudEasy — Online &amp; Offline Smart Quiz + Flashcards</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+
+  
+  
+  
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-left">
+        
+        <div class="medallion-wrap" title="StudEasy Academic Emblem">
+          <div class="medallion-inner">
+            <img
+              id="headerLogoImg"
+              alt="StudEasy Academic Seal"
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'%3E%3Cdefs%3E%3CradialGradient id='bronzeGrad' cx='42%25' cy='35%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%23c89a4b'/%3E%3Cstop offset='52%25' stop-color='%2378531b'/%3E%3Cstop offset='88%25' stop-color='%233d280a'/%3E%3Cstop offset='100%25' stop-color='%23211504'/%3E%3C/radialGradient%3E%3ClinearGradient id='goldRim' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f7dc94'/%3E%3Cstop offset='50%25' stop-color='%23a67427'/%3E%3Cstop offset='100%25' stop-color='%23f0cf7d'/%3E%3C/linearGradient%3E%3Cpath id='topArc' d='M 18,70 A 52,52 0 1,1 122,70'/%3E%3Cpath id='botArc' d='M 17,72 A 53,53 0 0,0 123,72'/%3E%3C/defs%3E%3Ccircle cx='70' cy='70' r='67' fill='url(%23bronzeGrad)' stroke='url(%23goldRim)' stroke-width='3.5'/%3E%3Ccircle cx='70' cy='70' r='61' fill='none' stroke='%23e5b95c' stroke-width='1.2' stroke-dasharray='2.5 1.8'/%3E%3Ccircle cx='70' cy='70' r='44' fill='%23271a07' stroke='%23d4a24c' stroke-width='2.2'/%3E%3Ctext font-family='Georgia, serif' font-size='7.8' font-weight='700' fill='%23f5d98e' letter-spacing='1'%3E%3CtextPath href='%23topArc' startOffset='50%25' text-anchor='middle'%3EWEST VISAYAS STATE UNIVERSITY%3C/textPath%3E%3C/text%3E%3Ctext font-family='Georgia, serif' font-size='6.8' font-weight='700' fill='%23e8c46d' letter-spacing='1'%3E%3CtextPath href='%23botArc' startOffset='50%25' text-anchor='middle'%3EINTEGRITY %E2%80%A2 EXCELLENCE %E2%80%A2 SERVICE%3C/textPath%3E%3C/text%3E%3Cpath d='M38 94 C27 77, 30 55, 44 41' stroke='%23d4a24c' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3Cpath d='M102 94 C113 77, 110 55, 96 41' stroke='%23d4a24c' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3Cg fill='%23f2cf78'%3E%3Cellipse cx='35' cy='79' rx='4' ry='2' transform='rotate(-35 35 79)'/%3E%3Cellipse cx='34' cy='66' rx='4' ry='2' transform='rotate(-15 34 66)'/%3E%3Cellipse cx='38' cy='53' rx='4' ry='2' transform='rotate(14 38 53)'/%3E%3Cellipse cx='105' cy='79' rx='4' ry='2' transform='rotate(35 105 79)'/%3E%3Cellipse cx='106' cy='66' rx='4' ry='2' transform='rotate(15 106 66)'/%3E%3Cellipse cx='102' cy='53' rx='4' ry='2' transform='rotate(-14 102 53)'/%3E%3C/g%3E%3Crect x='67' y='49' width='6' height='44' rx='2' fill='%23d4a24c'/%3E%3Cpath d='M62 50 L78 50 L74 57 L66 57 Z' fill='%23f5d98e'/%3E%3Cpath d='M70 28 C77 36, 79 44, 70 49 C61 44, 63 36, 70 28 Z' fill='%23f5cb6c'/%3E%3Cpath d='M70 34 C73 39, 74 44, 70 47 C66 44, 67 39, 70 34 Z' fill='%23fff3c4'/%3E%3Cpath d='M45 63 C56 57, 70 63, 70 63 C70 63, 84 57, 95 63 L95 86 C84 80, 70 86, 70 86 C70 86, 56 80, 45 86 Z' fill='%2333220a' stroke='%23f2cf78' stroke-width='2' stroke-linejoin='round'/%3E%3Cline x1='70' y1='63' x2='70' y2='86' stroke='%23f2cf78' stroke-width='1.8'/%3E%3Cg stroke='%23d4a24c' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M50 68 C57 66, 65 68, 65 68'/%3E%3Cpath d='M50 73 C57 71, 65 73, 65 73'/%3E%3Cpath d='M50 78 C57 76, 65 78, 65 78'/%3E%3Cpath d='M75 68 C83 66, 90 68, 90 68'/%3E%3Cpath d='M75 73 C83 71, 90 73, 90 73'/%3E%3Cpath d='M75 78 C83 76, 90 78, 90 78'/%3E%3C/g%3E%3Ccircle cx='70' cy='102' r='2.8' fill='%23f5d98e'/%3E%3C/svg%3E"
+            />
+          </div>
+        </div>
+
+        <div class="brand-titles">
+          <h1><span class="stud">Stud</span><span class="easy">Easy</span></h1>
+          <p class="brand-subtitle">Online &amp; Offline Smart Quiz + Flashcards</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="status-pill" id="netStatusPill" role="status" aria-live="polite">
+          <span class="status-dot" id="netDot"></span>
+          <span id="netText">Online &amp; Offline Ready</span>
+        </div>
+      </div>
+    </div>
+
+  </header>
+
+  
+  
+  
+  <main class="dashboard">
+
+    <section class="dashboard-intro" aria-labelledby="dashboardIntroTitle">
+      <div>
+        <span class="intro-eyebrow"><span class="intro-dot" aria-hidden="true"></span> YOUR EXAM PREP WORKSPACE</span>
+        <h2 id="dashboardIntroTitle">Turn your notes into a focused review.</h2>
+        <p>Build high-yield quizzes and flashcards from the material you already have.</p>
+      </div>
+      <span class="intro-tag">Learn <span aria-hidden="true">/</span> Practice <span aria-hidden="true">/</span> Repeat</span>
+    </section>
+    
+    
+    
+    <section class="glass-panel" aria-labelledby="inputPanelTitle">
+      <div class="panel-header">
+        <h2 class="panel-title" id="inputPanelTitle">Input Study Material</h2>
+      </div>
+
+      <div class="textarea-toolbar">
+        <span class="input-hint">Study Notes / Reviewer Text</span>
+        <div class="toolbar-actions">
+          <button type="button" id="loadSampleBtn" class="sample-btn">
+            Load Sample Exam Notes
+          </button>
+          <button type="button" id="clearInputBtn" class="clear-btn">
+            Clear
+          </button>
+        </div>
+      </div>
+
+      <textarea
+        id="notesInput"
+        class="notes-textarea"
+        placeholder="Paste Your Study Notes, Reviewer, or Lecture Text Here"
+      ></textarea>
+      <div class="char-counter" id="charCounter">0 words &bull; 0 characters</div>
+
+      
+      <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Import a file">
+        <input type="file" id="fileInput" accept=".txt,.docx,.pptx,.pdf,.md,.csv,.json" class="hidden" />
+        <div class="dropzone-icon" aria-hidden="true">
+          
+          <svg width="48" height="48" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="10" width="21" height="27" rx="3" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.2"/>
+            <line x1="12" y1="16" x2="24" y2="16" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
+            <line x1="12" y1="21" x2="25" y2="21" stroke="#60a5fa" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="12" y1="26" x2="21" y2="26" stroke="#60a5fa" stroke-width="1.8" stroke-linecap="round"/>
+            <rect x="27" y="12" width="21" height="27" rx="3" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.2" transform="rotate(6 27 12)"/>
+            <rect x="31" y="18" width="6" height="5" rx="1" fill="#f59e0b" transform="rotate(6 31 18)"/>
+            <rect x="38" y="25" width="6" height="5" rx="1" fill="#ef4444" transform="rotate(6 38 25)"/>
+            <circle cx="28" cy="36" r="10" fill="#2c3e3d" stroke="#e5b95c" stroke-width="1.6"/>
+            <path d="M28 40V32M24.5 35.5L28 32L31.5 35.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="dropzone-title">Or Import a File</div>
+        <div class="dropzone-sub">(TXT, DOCX, PPTX, PDF, MD, CSV)</div>
+        <div id="importedFileBadge" class="file-pill hidden"></div>
+      </div>
+
+      
+      <div class="select-wrap">
+        <select id="minItemsSelect" class="styled-select" aria-label="Minimum Items">
+          <option value="20" selected>Minimum Items: 20</option>
+          <option value="25">Minimum Items: 25</option>
+          <option value="30">Minimum Items: 30</option>
+          <option value="40">Minimum Items: 40</option>
+        </select>
+      </div>
+
+      
+      <button type="button" id="generateBtn" class="btn-generate">
+        Generate Exam Set
+      </button>
+
+      
+      <div id="statusMsg" class="status-msg hidden" role="alert"></div>
+    </section>
+
+    
+    
+    
+    <section class="glass-panel" aria-labelledby="outputPanelTitle">
+      <div class="panel-header output-panel-header">
+        <h2 class="panel-title" id="outputPanelTitle">Exam-Priority Quiz &amp; Flashcards</h2>
+      </div>
+
+      
+      <div class="tabs-bar" role="tablist">
+        <button type="button" id="tabQuizBtn" class="tab-btn active" role="tab" aria-selected="true">
+          Quiz (<span id="quizTabCount">0</span>)
+        </button>
+        <button type="button" id="tabCardsBtn" class="tab-btn" role="tab" aria-selected="false">
+          Flashcards (<span id="cardsTabCount">0</span>)
+        </button>
+      </div>
+
+      
+      <button type="button" id="downloadPackBtn" class="btn-download-pack" disabled>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Download Offline Study Pack (.html)
+      </button>
+
+      
+      <div id="emptyStateBox" class="empty-state">
+        <h3>Ready to Build Your Exam Reviewer</h3>
+        <p>
+          Paste your lecture notes or import a TXT, DOCX, PPTX, PDF, MD, or CSV file on the left &mdash; your high-yield quiz questions and 3D flashcards will appear <strong class="accent-gold">automatically</strong>.
+        </p>
+        <button type="button" id="quickDemoBtn" class="sample-btn">
+          Try Instant Demo with Sample Notes
+        </button>
+      </div>
+
+      
+      
+      
+      <div id="quizView" class="hidden">
+        
+        <div id="scoreBanner" class="score-banner hidden">
+          <div>
+            <div class="score-title" id="scoreTitle">Score: 0 / 20 (0%)</div>
+            <div class="score-sub" id="scoreSub">Review the verified source facts below.</div>
+          </div>
+          <button type="button" id="retakeQuizBtn" class="btn-retake">Retake Quiz</button>
+        </div>
+
+        
+        <div id="quizList" class="quiz-scroll"></div>
+
+        
+        <div class="quiz-bottom-bar">
+          <span class="progress-label" id="answeredLabel">Answered: 0 / 20</span>
+          <button type="button" id="gradeQuizBtn" class="btn-grade">
+            Check Answers &amp; Grade Quiz
+          </button>
+        </div>
+      </div>
+
+      
+      
+      
+      <div id="cardsView" class="hidden">
+        <div class="fc-wrapper">
+          <div class="fc-stage">
+            <div id="fcCard" class="fc-card" role="button" tabindex="0" aria-label="Flip flashcard">
+              
+              <div class="fc-face fc-front">
+                <div class="fc-top-meta">
+                  <span class="fc-card-num" id="fcFrontLabel">Card 1 &bull; Key Definition</span>
+                  <span class="priority-badge badge-high" id="fcPriorityBadge">High Yield</span>
+                </div>
+                <div class="fc-front-prompt" id="fcFrontPrompt"></div>
+                <div class="fc-flip-hint">Click card or press Spacebar to flip</div>
+              </div>
+
+              
+              <div class="fc-face fc-back">
+                <div class="fc-top-meta">
+                  <span class="fc-card-num">Verified Exam Answer</span>
+                  <span class="priority-badge badge-core" id="fcBackTag">Source Fact</span>
+                </div>
+                <div class="fc-back-answer">
+                  <div class="fc-back-main" id="fcBackMain"></div>
+                  <div class="fc-back-context hidden" id="fcBackContext"></div>
+                </div>
+                <div class="fc-flip-hint">Click card or press Spacebar to flip back</div>
+              </div>
+            </div>
+          </div>
+
+          
+          <div class="fc-nav-row">
+            <button type="button" id="prevCardBtn" class="fc-nav-btn">&lt; Previous</button>
+            <span class="fc-counter" id="cardCounter">1 / 20</span>
+            <button type="button" id="nextCardBtn" class="fc-nav-btn">Next &gt;</button>
+            <button type="button" id="shuffleCardsBtn" class="fc-nav-btn">Shuffle</button>
+          </div>
+          <div class="fc-shortcuts">
+            Keyboard: Spacebar to flip &bull; Left / Right arrows to navigate &bull; Swipe on mobile
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  
+  <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
